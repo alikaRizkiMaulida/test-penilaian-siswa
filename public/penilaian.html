@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPMB TPQ Ulul Albab — Sistem Penilaian Tes Masuk</title>
+  <meta name="description" content="Sistem Penilaian Tes Masuk Siswa Baru (SPMB) berbasis RBAC untuk TPQ Ulul Albab, Yayasan Adrikma Ulul Albab, Cileungsi - Bogor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="penilaian.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-screen" aria-label="Halaman Masuk Sistem SPMB">
+    <div class="login-card">
+      <div class="login-visual">
+        <div class="login-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3L22.5 8.5L29.5 8L30 15L35 19.5L30 24L29.5 31L22.5 30.5L18 35.5L13.5 30.5L6.5 31L6 24L1 19.5L6 15L6.5 8L13.5 8.5L18 3Z" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>
+              <path d="M11 13.5C13.5 12.2 16 12.5 18 14C20 12.5 22.5 12.2 25 13.5V23.5C22.5 22.3 20 22.6 18 24C16 22.6 13.5 22.3 11 23.5V13.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M18 14V24" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Yayasan Adrikma Ulul Albab</p>
+            <h1>TPQ Ulul Albab</h1>
+          </div>
+        </div>
+        <div class="login-visual-copy">
+          <h2>Sistem Penilaian Tes Masuk Siswa Baru</h2>
+          <p>Platform terpadu untuk pencatatan nilai lapangan, verifikasi Kepala Sekolah, dan penempatan kelas santri baru secara objektif serta terdokumentasi.</p>
+          <p class="login-location">Cileungsi, Bogor · Tahun Ajaran 2026/2027</p>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <div class="login-form-header">
+          <div>
+            <h2>Masuk ke Dashboard</h2>
+            <p class="text-muted">Gunakan akun sesuai peran Anda untuk melanjutkan.</p>
+          </div>
+          <button type="button" class="icon-btn" id="login-theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+            <i data-lucide="moon" class="theme-icon-moon"></i>
+            <i data-lucide="sun" class="theme-icon-sun"></i>
+          </button>
+        </div>
+
+        <form id="login-form" class="stack-md" novalidate>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" name="username" autocomplete="username" placeholder="Masukkan username" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Masukkan password" required />
+          </div>
+          <p id="login-error" class="form-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-title">Akun Demo Cepat (klik untuk masuk langsung)</p>
+          <div class="demo-list">
+            <button type="button" class="demo-btn" data-demo-user="admin" data-demo-pass="admin123">
+              <div>
+                <strong>Admin Sistem</strong>
+                <span>Kontrol penuh, bobot &amp; kelola penguji</span>
+              </div>
+              <code class="demo-cred">admin / admin123</code>
+            </button>
+            <button type="button" class="demo-btn" data-demo-user="panitia" data-demo-pass="panitia123">
+              <div>
+                <strong>Panitia / Penguji</strong>
+                <span>Input &amp; perbarui nilai lapangan</span>
+              </div>
+              <code class="demo-cred">panitia / panitia123</code>
+            </button>
+            <button type="button" class="demo-btn" data-demo-user="kepsek" data-demo-pass="kepsek123">
+              <div>
+                <strong>Kepala Sekolah</strong>
+                <span>Monitoring, ACC &amp; cetak resmi</span>
+              </div>
+              <code class="demo-cred">kepsek / kepsek123</code>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 13.5C13.5 12.2 16 12.5 18 14C20 12.5 22.5 12.2 25 13.5V23.5C22.5 22.3 20 22.6 18 24C16 22.6 13.5 22.3 11 23.5V13.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18 14V24" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="brand-title">SPMB TPQ Ulul Albab</span>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Menu Utama" id="main-nav"></nav>
+
+        <div class="topbar-actions">
+          <span id="active-role-badge" class="role-badge"></span>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+            <i data-lucide="moon" class="theme-icon-moon"></i>
+            <i data-lucide="sun" class="theme-icon-sun"></i>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Mobile Navigation Bar -->
+        <nav class="mobile-nav no-print" aria-label="Navigasi Mobile" id="mobile-nav"></nav>
+
+        <!-- Page Heading -->
+        <div class="page-head no-print">
+          <div>
+            <p class="page-kicker">Yayasan Adrikma Ulul Albab · Cileungsi - Bogor</p>
+            <h1 id="page-title">Ringkasan Penilaian SPMB</h1>
+          </div>
+          <div class="page-head-actions" id="page-actions"></div>
+        </div>
+
+        <!-- TAB: RINGKASAN / DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel hidden" aria-labelledby="page-title">
+          <div class="stats-grid" id="stats-grid"></div>
+
+          <div class="dashboard-split">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Distribusi Rekomendasi Kelas</h2>
+                  <p class="text-muted text-sm">Berdasarkan nilai akhir dan batas penempatan aktif.</p>
+                </div>
+              </div>
+              <div id="class-distribution" class="distribution-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Ringkasan Alur Persetujuan</h2>
+                  <p class="text-muted text-sm">Status verifikasi hasil seleksi oleh Kepala Sekolah.</p>
+                </div>
+              </div>
+              <div id="approval-summary" class="approval-summary-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Peserta Terbaru</h2>
+                <p class="text-muted text-sm">Menampilkan hingga 5 data penilaian terakhir.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="rekap">Lihat Semua Rekap</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Calon Santri</th>
+                    <th>Penguji</th>
+                    <th class="num">Skor</th>
+                    <th>Grade</th>
+                    <th>Rekomendasi Kelas</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: INPUT PENILAIAN -->
+        <section id="tab-input" class="tab-panel hidden">
+          <div class="input-layout">
+            <form id="assessment-form" class="panel" novalidate>
+              <div class="panel-header">
+                <div>
+                  <h2 id="form-heading">Input Penilaian Santri Baru</h2>
+                  <p class="text-muted text-sm" id="form-subheading">Isi identitas calon santri dan beri skor 0–100 pada setiap aspek.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm hidden" id="cancel-edit-btn">Batal Edit</button>
+              </div>
+
+              <input type="hidden" id="edit-id" value="" />
+
+              <fieldset class="form-section">
+                <legend>Identitas Calon Santri</legend>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="f-nama">Nama Lengkap Santri <span class="req">*</span></label>
+                    <input type="text" id="f-nama" required placeholder="Contoh: Muhammad Rayyan Al-Fatih" />
+                  </div>
+                  <div class="field">
+                    <label for="f-usia">Usia (Tahun) <span class="req">*</span></label>
+                    <input type="number" id="f-usia" min="3" max="18" required placeholder="Contoh: 7" />
+                  </div>
+                  <div class="field">
+                    <label for="f-jk">Jenis Kelamin</label>
+                    <select id="f-jk">
+                      <option value="Laki-laki">Laki-laki</option>
+                      <option value="Perempuan">Perempuan</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-wali">Nama Orang Tua / Wali <span class="req">*</span></label>
+                    <input type="text" id="f-wali" required placeholder="Contoh: Bapak Hendra Gunawan" />
+                  </div>
+                  <div class="field">
+                    <label for="f-wa">No. WhatsApp Wali <span class="req">*</span></label>
+                    <input type="tel" id="f-wa" required placeholder="081234567890" />
+                  </div>
+                  <div class="field">
+                    <label for="f-penguji">Panitia / Penguji <span class="req">*</span></label>
+                    <select id="f-penguji" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="f-tanggal">Tanggal Tes <span class="req">*</span></label>
+                    <input type="date" id="f-tanggal" required />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>Rubrik Penilaian (Skala 0–100)</legend>
+                <div class="aspect-list" id="aspect-inputs"></div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>Catatan Penguji</legend>
+                <div class="field">
+                  <label for="f-catatan">Observasi Tambahan (Opsional)</label>
+                  <textarea id="f-catatan" rows="3" placeholder="Contoh: Sudah lancar huruf hijaiyah sambung, perlu bimbingan makhraj huruf qaf dan 'ain."></textarea>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="reset-form-btn">Reset Form</button>
+                <button type="submit" class="btn btn-primary" id="submit-assessment-btn">
+                  <i data-lucide="save"></i>
+                  <span>Simpan Penilaian</span>
+                </button>
+              </div>
+            </form>
+
+            <aside class="panel score-preview-sticky">
+              <h2>Pratinjau Hasil Otomatis</h2>
+              <p class="text-muted text-sm">Dihitung langsung berdasarkan bobot yang berlaku.</p>
+
+              <div class="preview-score-box">
+                <span class="preview-label">Nilai Akhir</span>
+                <div class="preview-number tabular-nums" id="preview-final">0</div>
+                <div class="preview-grade" id="preview-grade">Grade D</div>
+              </div>
+
+              <dl class="preview-meta">
+                <div>
+                  <dt>Rekomendasi Kelas</dt>
+                  <dd id="preview-class">Kelas Dasar / Pra-Iqro' (Jilid 1)</dd>
+                </div>
+                <div>
+                  <dt>Status Awal</dt>
+                  <dd id="preview-status">Menunggu ACC Kepsek</dd>
+                </div>
+              </dl>
+
+              <div class="preview-breakdown" id="preview-breakdown"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB: REKAP NILAI -->
+        <section id="tab-rekap" class="tab-panel hidden">
+          <div class="panel">
+            <div class="filter-bar no-print">
+              <div class="search-wrap">
+                <i data-lucide="search"></i>
+                <input type="search" id="search-input" placeholder="Cari nama santri, wali, no. pendaftaran, atau penguji..." />
+              </div>
+              <div class="filter-selects">
+                <select id="filter-class" aria-label="Filter Rekomendasi Kelas">
+                  <option value="all">Semua Kelas</option>
+                  <option value="Kelas Al-Qur'an / Tahfidz">Al-Qur'an / Tahfidz</option>
+                  <option value="Kelas Iqro' Lanjutan (Jilid 4–6)">Iqro' Lanjutan (4–6)</option>
+                  <option value="Kelas Iqro' Pemula (Jilid 2–3)">Iqro' Pemula (2–3)</option>
+                  <option value="Kelas Dasar / Pra-Iqro' (Jilid 1)">Dasar / Pra-Iqro' (1)</option>
+                </select>
+                <select id="filter-status" aria-label="Filter Status Persetujuan">
+                  <option value="all">Semua Status</option>
+                  <option value="Disetujui">Disetujui</option>
+                  <option value="Menunggu ACC Kepsek">Menunggu ACC Kepsek</option>
+                  <option value="Perlu Revisi">Perlu Revisi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Peserta</th>
+                    <th>Penguji &amp; Tanggal</th>
+                    <th class="num">Bacaan</th>
+                    <th class="num">Hafalan</th>
+                    <th class="num">Tajwid</th>
+                    <th class="num">Adab</th>
+                    <th class="num">Akhir</th>
+                    <th>Grade</th>
+                    <th>Rekomendasi Kelas</th>
+                    <th>Status &amp; Catatan</th>
+                    <th class="no-print">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="rekap-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div id="rekap-mobile-list" class="mobile-record-list"></div>
+
+            <div id="rekap-empty" class="empty-state hidden">
+              <i data-lucide="inbox"></i>
+              <h3>Tidak ada data penilaian yang sesuai</h3>
+              <p class="text-muted">Coba ubah kata kunci pencarian atau filter status.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PENGATURAN (ADMIN ONLY) -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="settings-grid">
+            <!-- Weights & Thresholds -->
+            <form id="settings-form" class="panel" novalidate>
+              <div class="panel-header">
+                <div>
+                  <h2>Bobot Penilaian &amp; Batas Kelas</h2>
+                  <p class="text-muted text-sm">Perubahan bobot akan menghitung ulang nilai akhir seluruh santri.</p>
+                </div>
+                <span class="tabular-nums text-sm font-semibold" id="weight-total-indicator">Total: 100%</span>
+              </div>
+
+              <fieldset class="form-section">
+                <legend>Bobot Aspek Penilaian (%)</legend>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="w-bacaan">Bacaan Al-Qur'an / Iqro'</label>
+                    <input type="number" id="w-bacaan" min="0" max="100" required />
+                  </div>
+                  <div class="field">
+                    <label for="w-hafalan">Hafalan Surat Pendek &amp; Doa</label>
+                    <input type="number" id="w-hafalan" min="0" max="100" required />
+                  </div>
+                  <div class="field">
+                    <label for="w-tajwid">Tajwid Dasar</label>
+                    <input type="number" id="w-tajwid" min="0" max="100" required />
+                  </div>
+                  <div class="field">
+                    <label for="w-adab">Adab, Sikap &amp; Fokus</label>
+                    <input type="number" id="w-adab" min="0" max="100" required />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>Batas Skor Minimum Penempatan Kelas</legend>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="t-tahfidz">Al-Qur'an / Tahfidz</label>
+                    <input type="number" id="t-tahfidz" min="1" max="100" required />
+                  </div>
+                  <div class="field">
+                    <label for="t-lanjutan">Iqro' Lanjutan (4–6)</label>
+                    <input type="number" id="t-lanjutan" min="1" max="99" required />
+                  </div>
+                  <div class="field">
+                    <label for="t-pemula">Iqro' Pemula (2–3)</label>
+                    <input type="number" id="t-pemula" min="1" max="98" required />
+                  </div>
+                </div>
+                <p class="field-hint">Skor di bawah batas Iqro' Pemula otomatis masuk <strong>Kelas Dasar / Pra-Iqro' (Jilid 1)</strong>.</p>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="reset-weights-btn">Kembalikan Default</button>
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+              </div>
+            </form>
+
+            <!-- Examiners Management -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Daftar Akun Panitia / Penguji</h2>
+                  <p class="text-muted text-sm">Nama penguji yang terdaftar akan muncul pada pilihan form penilaian.</p>
+                </div>
+              </div>
+
+              <form id="examiner-form" class="inline-add-form" novalidate>
+                <input type="text" id="new-examiner-name" placeholder="Nama lengkap ustadz/ustadzah penguji" required />
+                <input type="text" id="new-examiner-unit" placeholder="Spesialisasi (mis. Tahfidz)" />
+                <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+              </form>
+
+              <ul id="examiner-list" class="examiner-list"></ul>
+
+              <div class="divider"></div>
+              <div class="reset-zone">
+                <div>
+                  <h3>Reset Data Demo</h3>
+                  <p class="text-muted text-sm">Mengembalikan 3 data santri awal, bobot default, dan daftar penguji.</p>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="reset-demo-btn">Reset Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: APPROVAL / REVISI KEPSEK -->
+  <div id="approval-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="approval-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="approval-modal-title">Tinjauan Kepala Sekolah</h2>
+          <p class="text-muted text-sm" id="approval-student-name"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="approval-modal" aria-label="Tutup">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="approval-score-summary" class="approval-summary-box"></div>
+        <div class="field">
+          <label for="approval-note">Catatan Kepala Sekolah</label>
+          <textarea id="approval-note" rows="3" placeholder="Tuliskan catatan persetujuan atau poin revisi yang perlu diperbaiki Panitia..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="approval-modal">Batal</button>
+        <button type="button" class="btn btn-danger" id="btn-request-revision">Minta Revisi</button>
+        <button type="button" class="btn btn-success" id="btn-approve">Setujui (ACC)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS (ADMIN) -->
+  <div id="delete-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title">Hapus Data Penilaian?</h2>
+        <button type="button" class="icon-btn" data-close-modal="delete-modal" aria-label="Tutup">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-modal-message">Data yang dihapus tidak dapat dikembalikan.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="delete-modal">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CETAK LAPORAN -->
+  <div id="print-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+    <div class="modal-box modal-lg">
+      <div class="modal-header no-print">
+        <h2 id="print-modal-title">Pratinjau Laporan Resmi</h2>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="trigger-print-btn">
+            <i data-lucide="printer"></i>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+          <button type="button" class="icon-btn" data-close-modal="print-modal" aria-label="Tutup">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body print-area" id="print-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="penilaian.js"></script>
+</body>
+</html>

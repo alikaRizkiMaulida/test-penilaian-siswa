@@ -1,0 +1,6 @@
+{
+  "name": "SPMB TPQ Ulul Albab",
+  "description": "Sistem Penilaian Tes Masuk Siswa Baru (SPMB) berbasis Role-Based Access Control (Admin, Panitia, Kepala Sekolah) untuk TPQ Ulul Albab, Yayasan Adrikma Ulul Albab, Cileungsi - Bogor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
